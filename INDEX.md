@@ -14,11 +14,11 @@ Add the marketplace once, then install the plugin: `/plugin marketplace add <rep
 | ponytail | ponytail (`DietrichGebert/ponytail`) | 4.10.0 | e3ba2aa6 |
 | ecc | ecc (`https://github.com/affaan-m/ECC.git`) | 2.2.1 | 07756cee |
 | ui-ux-pro-max | ui-ux-pro-max-skill (`nextlevelbuilder/ui-ux-pro-max-skill`) | 2.13.0 | de5f12b4 |
-| example-skills | anthropic-agent-skills (`anthropics/skills`) | dbd4588f9e10 | dbd4588f |
-| superpowers | claude-plugins-official (`anthropics/claude-plugins-official`) | 6.4.1 | 5bf4e780 |
-| frontend-design | claude-plugins-official | 8f814f49002f | 8f814f49 |
+| example-skills | anthropic-agent-skills (`anthropics/skills`) | 2c5958ecac7c | 2c5958ec |
+| superpowers | claude-plugins-official (`anthropics/claude-plugins-official`) | 7.0.0 | bb92a777 |
+| frontend-design | claude-plugins-official | 1.1.1 | f8c5e7a1 |
 | superdesign | claude-plugins-official | 0.6.0 | a47784a8 |
-| mattpocock-skills | claude-plugins-official | 1.2.3 | 959a8e9f |
+| mattpocock-skills | claude-plugins-official | 1.3.1 | 49dd158d |
 
 ```bash
 /plugin marketplace add JuliusBrussee/caveman
@@ -48,9 +48,9 @@ Gemini-backed semantic extraction needs `GEMINI_API_KEY` in the environment (nev
 
 ## Project skills (SOC-Py repo)
 
-Ten skills from `bklit/bklit-ui` live in `.agents/skills/` of the SOC-Py repo and are pinned by hash in
-[`skills-lock.json`](skills-lock.json): add-x-tweet, bklit-playground, bklit-ship, bklit-studio,
-bklit-studio-chart-performance, bklit-ui, pr-open, turborepo, unit-tests, wiki-llms-txt.
+Thirteen skills (mostly from `bklit/bklit-ui`) live in `.agents/skills/` of the SOC-Py repo and are pinned by hash in
+[`skills-lock.json`](skills-lock.json): add-x-tweet, agent-browser, bklit-playground, bklit-ship, bklit-studio,
+bklit-studio-chart-performance, bklit-ui, find-skills, nvidia-skill-finder, pr-open, turborepo, unit-tests, wiki-llms-txt.
 
 ## My own skills (in this repo)
 
