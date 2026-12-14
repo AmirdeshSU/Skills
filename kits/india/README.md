@@ -16,7 +16,7 @@ Eleven research and paper-trading workflows for NSE and BSE cash equities. Each 
 | [budget](../../trader-budget-india/SKILL.md) | Cash, position, cost and risk ceilings | Assumed INR limits |
 | [risk](../../trader-risk-india/SKILL.md) | Failed constraints for a specific quantity | Paper scenario and usage |
 | [broker](../../trader-broker-india/SKILL.md) | Local ledger arithmetic, duplicate fills and overselling | Fictional paper fill and prior ledger |
-| [timemachine](../../trader-timemachine-india/SKILL.md) | Historical and resampled threshold counts | Adjusted daily closes, horizon and seed |
+| [timemachine](../../trader-timemachine-india/SKILL.md) | Time Machine price bands, threshold counts and historical checks | Adjusted closes, optional reference close, horizon and seed |
 
 ## Run a check
 

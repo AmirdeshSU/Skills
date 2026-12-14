@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal
 from itertools import pairwise
+from math import isfinite, prod
 from random import Random
 from statistics import fmean
 from urllib.parse import urlsplit
@@ -479,8 +480,64 @@ def timemachine(d):
     history = Counter(
         outcome(ratios[i : i + horizon]) for i in range(len(ratios) - horizon + 1)
     )
-    draws = Counter(outcome(rng.choices(ratios, k=horizon)) for _ in range(trials))
+    # Keep measuring the terminal close even after a threshold was crossed.
+    # Sample at most 13 checkpoints so memory stays bounded at 10,000 paths.
+    steps = sorted({(i * horizon + 11) // 12 for i in range(1, 13)})
+    checkpoints = {step: [] for step in steps}
+    draws = Counter()
+    anchor = float(number(d.get("reference_close", prices[-1])))
+    require(anchor > 0, "invalid reference close")
+    for _ in range(trials):
+        path = rng.choices(ratios, k=horizon)
+        draws[outcome(path)] += 1
+        price = anchor
+        start = 0
+        for step in steps:
+            price *= prod(path[start:step])
+            checkpoints[step].append(price)
+            start = step
+        require(isfinite(price) and price > 0, "invalid simulated price")
+
+    def band(values):
+        values.sort()
+
+        def percentile(p):
+            i, fraction = divmod((len(values) - 1) * p, 100)
+            return values[i] + (values[min(i + 1, len(values) - 1)] - values[i]) * (
+                fraction / 100
+            )
+
+        return {k: percentile(p) for k, p in (("p05", 5), ("median", 50), ("p95", 95))}
+
+    bands = [{"session": 0, "p05": anchor, "median": anchor, "p95": anchor}]
+    for step, values in checkpoints.items():
+        bands.append({"session": step, **band(values)})
+
+    # Up to 12 non-overlapping holdouts. At each origin, fit on prior
+    # returns only. Use a separate RNG so the main replay stays reproducible.
+    checks = {"windows": 0, "inside": 0, "trials": 1000}
+    for end in range(len(ratios), max(0, len(ratios) - 12 * horizon), -horizon):
+        start = end - horizon
+        if start < 60:
+            break
+        train = ratios[:start]
+        replay = Random(seed + start)
+        sample = [
+            prod(replay.choices(train, k=horizon)) for _ in range(checks["trials"])
+        ]
+        require(all(isfinite(v) and v > 0 for v in sample), "invalid historical replay")
+        bounds = band(sample)
+        actual = prices[end] / prices[start]
+        checks["inside"] += int(
+            bounds["p05"] - 1e-12 <= actual <= bounds["p95"] + 1e-12
+        )
+        checks["windows"] += 1
+
     return {
+        "bands": bands,
+        "backtest": checks,
+        "history_sessions": len(prices),
+        "above_reference": sum(v > anchor * (1 + 1e-12) for v in checkpoints[horizon]),
         "seed": seed,
         "horizon": horizon,
         "trials": trials,

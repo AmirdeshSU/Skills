@@ -181,3 +181,34 @@ class SkillsTest(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             self.result("timemachine", horizon=21)
+
+    def test_time_machine_prices(self):
+        result = self.result(
+            "timemachine", reference_close=200, adjusted_closes=[50] * 121
+        )
+        self.assertEqual(result["above_reference"], 0)
+        self.assertEqual(
+            result["backtest"], {"windows": 12, "inside": 12, "trials": 1000}
+        )
+        for point in result["bands"]:
+            self.assertEqual([point[k] for k in ("p05", "median", "p95")], [200] * 3)
+        r = self.result("timemachine")
+        self.assertEqual(r["resampled"], {"lower": 243, "neither": 608, "upper": 149})
+        self.assertEqual(r["backtest"]["windows"], 0)
+        self.assertAlmostEqual(r["bands"][-1]["median"], 107.49636642)
+        self.assertEqual(r["above_reference"], 569)
+
+    def test_terminal_price_continues_after_upper_crossing(self):
+        r = self.result(
+            "timemachine", adjusted_closes=[2**i for i in range(21)], reference_close=1
+        )
+        self.assertEqual(r["resampled"], {"upper": 1000})
+        self.assertEqual(r["bands"][-1]["median"], 32)
+        self.assertEqual(r["above_reference"], 1000)
+
+    def test_holdout_uses_only_past_returns(self):
+        r = self.result("timemachine", adjusted_closes=[100] * 61 + [200] * 5)
+        self.assertEqual(r["backtest"]["windows"], 1)
+        self.assertEqual(r["backtest"]["inside"], 0)
+        with self.assertRaises(ValueError):
+            self.result("timemachine", reference_close=0)
