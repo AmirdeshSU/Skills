@@ -4,6 +4,10 @@ Index of the Claude Code skills and plugins I use, with their sources and pinned
 Nothing here is copied from upstream: each entry links to its origin and the exact
 commit installed, so a fresh machine can be restored from this list.
 
+## Indian equity skills
+
+The [Indian equity kit](kits/india/README.md) lists all eleven locally maintained adaptations, their input formats and their [source](https://github.com/Jakeschincariol/day-trader-skill). Each uses the suffix `-india` to keep the original US skills available separately.
+
 ## Plugins (user scope)
 
 Add the marketplace once, then install the plugin: `/plugin marketplace add <repo>` then `/plugin install <plugin>@<marketplace>`.

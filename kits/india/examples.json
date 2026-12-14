@@ -1,0 +1,277 @@
+{
+  "analyst": {
+    "symbol": "NSE:DEMO",
+    "current": {
+      "end": "2026-06-30",
+      "basis": "consolidated",
+      "revenue": 1100,
+      "net_income": 80,
+      "eps": 4
+    },
+    "prior": {
+      "end": "2025-06-30",
+      "basis": "consolidated",
+      "revenue": 1000,
+      "net_income": 100,
+      "eps": 5
+    },
+    "as_of": "2026-10-13"
+  },
+  "news": {
+    "symbol": "NSE:DEMO",
+    "as_of": "2026-10-13T10:00:00+05:30",
+    "stories": [
+      {
+        "title": "Example Ltd publishes quarterly results",
+        "published": "2026-10-13T09:45:00+05:30",
+        "url": "https://example.org/demo"
+      }
+    ]
+  },
+  "disclosures": {
+    "symbol": "NSE:DEMO",
+    "as_of": "2026-10-13",
+    "seen": [],
+    "filings": [
+      {
+        "row_id": "demo-1-line-2",
+        "role": "promoter",
+        "action": "acquisition",
+        "transaction": "2026-10-09",
+        "published": "2026-10-12",
+        "quantity": 100,
+        "url": "https://www.nseindia.com/companies-listing/corporate-filings-insider-trading"
+      }
+    ]
+  },
+  "scanner": {
+    "symbol": "NSE:DEMO",
+    "through": "2026-10-12",
+    "as_of": "2026-10-13",
+    "adjusted_closes": [
+      99,
+      100,
+      97,
+      102,
+      100,
+      101,
+      103,
+      101,
+      102,
+      98,
+      95,
+      99,
+      100,
+      104,
+      103,
+      105,
+      103,
+      98,
+      99,
+      100,
+      106
+    ]
+  },
+  "entry": {
+    "symbol": "NSE:DEMO",
+    "opens": "2026-10-13T09:15:00+05:30",
+    "cutoff": "2026-10-13T15:00:00+05:30",
+    "as_of": "2026-10-13T09:35:00+05:30",
+    "bars": [
+      {
+        "end": "2026-10-13T09:20:00+05:30",
+        "close": 98,
+        "high": 99
+      },
+      {
+        "end": "2026-10-13T09:25:00+05:30",
+        "close": 99,
+        "high": 100
+      },
+      {
+        "end": "2026-10-13T09:30:00+05:30",
+        "close": 100,
+        "high": 101
+      },
+      {
+        "end": "2026-10-13T09:35:00+05:30",
+        "close": 102,
+        "high": 103
+      }
+    ]
+  },
+  "exit": {
+    "symbol": "NSE:DEMO",
+    "through": "2026-10-12",
+    "as_of": "2026-10-13",
+    "atr_multiple": 1.5,
+    "reward_multiple": 2,
+    "bars": [
+      {
+        "low": 101,
+        "high": 105,
+        "close": 103
+      },
+      {
+        "low": 99,
+        "high": 103,
+        "close": 101
+      },
+      {
+        "low": 100,
+        "high": 104,
+        "close": 102
+      },
+      {
+        "low": 96,
+        "high": 100,
+        "close": 98
+      },
+      {
+        "low": 93,
+        "high": 97,
+        "close": 95
+      },
+      {
+        "low": 97,
+        "high": 101,
+        "close": 99
+      },
+      {
+        "low": 98,
+        "high": 102,
+        "close": 100
+      },
+      {
+        "low": 102,
+        "high": 106,
+        "close": 104
+      },
+      {
+        "low": 101,
+        "high": 105,
+        "close": 103
+      },
+      {
+        "low": 103,
+        "high": 107,
+        "close": 105
+      },
+      {
+        "low": 101,
+        "high": 105,
+        "close": 103
+      },
+      {
+        "low": 96,
+        "high": 100,
+        "close": 98
+      },
+      {
+        "low": 97,
+        "high": 101,
+        "close": 99
+      },
+      {
+        "low": 98,
+        "high": 102,
+        "close": 100
+      },
+      {
+        "low": 104,
+        "high": 108,
+        "close": 106
+      }
+    ]
+  },
+  "alerts": {
+    "symbol": "NSE:DEMO",
+    "as_of": "2026-10-13T10:00:00+05:30",
+    "quoted_at": "2026-10-13T09:59:00+05:30",
+    "price": 99,
+    "seen": [],
+    "rules": [
+      {
+        "id": "demo-watch",
+        "kind": "below",
+        "level": 100
+      }
+    ]
+  },
+  "budget": {
+    "symbol": "NSE:DEMO",
+    "entry": 100,
+    "stop": 94,
+    "target": 112,
+    "risk_cap": 300,
+    "position_cap": 6000,
+    "held_value": 1000,
+    "order_cap": 5200,
+    "cash": 5000,
+    "reserve": 500
+  },
+  "risk": {
+    "symbol": "NSE:DEMO",
+    "entry": 100,
+    "stop": 94,
+    "target": 112,
+    "risk_cap": 300,
+    "position_cap": 6000,
+    "held_value": 1000,
+    "order_cap": 5200,
+    "cash": 5000,
+    "reserve": 500,
+    "quantity": 45,
+    "risk_used": 100,
+    "daily_cap": 400,
+    "min_reward_risk": 1.5
+  },
+  "broker": {
+    "symbol": "NSE:DEMO",
+    "mode": "paper",
+    "id": "example-fill",
+    "side": "sell",
+    "quantity": 3,
+    "price": 100,
+    "fees": 2,
+    "ledger": {
+      "symbol": "NSE:DEMO",
+      "shares": 10,
+      "cash": 500,
+      "ids": []
+    }
+  },
+  "timemachine": {
+    "symbol": "NSE:DEMO",
+    "through": "2026-10-12",
+    "as_of": "2026-10-13",
+    "adjusted_closes": [
+      99,
+      100,
+      97,
+      102,
+      100,
+      101,
+      103,
+      101,
+      102,
+      98,
+      95,
+      99,
+      100,
+      104,
+      103,
+      105,
+      103,
+      98,
+      99,
+      100,
+      106
+    ],
+    "horizon": 5,
+    "seed": 19,
+    "trials": 1000,
+    "down_pct": 5,
+    "up_pct": 10
+  }
+}
